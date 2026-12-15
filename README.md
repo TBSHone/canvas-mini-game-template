@@ -1,4 +1,5 @@
 # Canvas Mini Game Template
+![MIT](https://img.shields.io/badge/license-MIT-blue) ![HTML5 Canvas](https://img.shields.io/badge/HTML5-canvas-orange)
 
 [English](#english) · [中文](#中文)
 
