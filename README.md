@@ -8,7 +8,7 @@ on one canvas** — HUD, buttons, dialogs, joystick — with hand-rolled
 touch hit-testing. One codebase runs in a plain browser / TapTap H5
 today, with adapter stubs ready for WeChat and Douyin mini games.
 
-Repository (reserved): https://github.com/TBSHone/canvas-mini-game-template
+Repository: https://github.com/TBSHone/canvas-mini-game-template
 
 ![Menu](docs/menu.png)
 ![Gameplay](docs/gameplay.png)
@@ -92,7 +92,7 @@ HUD、按钮、弹窗、虚拟摇杆全部画布绘制，自己做触控命中�
 微信、抖音小游戏的接口在适配层里留好了桩。无构建步骤、
 无第三方依赖、无图片素材，演示场景全部代码绘制。
 
-仓库地址（预留）：https://github.com/TBSHone/canvas-mini-game-template
+仓库地址：https://github.com/TBSHone/canvas-mini-game-template
 
 ### 特性
 

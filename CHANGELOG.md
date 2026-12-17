@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fixed storage fallback on WeChat/Douyin (a missing key returns an empty string, not null) and made WebAudio unlock resume a suspended context; removed the outdated "reserved" repository labels from README.
 - Added CONTRIBUTING guide, issue templates, and this changelog.
 - README: status badges and live-demo instructions.
 

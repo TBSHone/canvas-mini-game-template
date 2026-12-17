@@ -21,8 +21,8 @@ const memoryStore = new Map();
 export const storage = {
   get(key, fallback = null) {
     try {
-      if (platform === "wechat") return wx.getStorageSync(key) ?? fallback;
-      if (platform === "douyin") return tt.getStorageSync(key) ?? fallback;
+      if (platform === "wechat") { const value = wx.getStorageSync(key); return value === "" || value == null ? fallback : value; }
+      if (platform === "douyin") { const value = tt.getStorageSync(key); return value === "" || value == null ? fallback : value; }
       const raw = localStorage.getItem(key);
       return raw === null ? fallback : JSON.parse(raw);
     } catch {
@@ -47,9 +47,9 @@ let audioCtx = null;
 
 export const audio = {
   unlock() {
-    if (platform !== "web" || audioCtx) return;
+    if (platform !== "web") return;
     const AC = window.AudioContext || window.webkitAudioContext;
-    if (AC) audioCtx = new AC();
+    if (!audioCtx && AC) audioCtx = new AC(); if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
   },
   beep(freq = 440, ms = 80, type = "sine", gain = 0.05) {
     if (!audioCtx) return;
