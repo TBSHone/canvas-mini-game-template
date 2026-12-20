@@ -2,7 +2,13 @@
 
 ## Unreleased
 
-- Fixed storage fallback on WeChat/Douyin (a missing key returns an empty string, not null) and made WebAudio unlock resume a suspended context; removed the outdated "reserved" repository labels from README.
+- Fix storage memory fallback: a write that throws (quota / private
+  mode) is now readable back instead of being silently lost, a later
+  successful write takes over again, and `storage.remove()` was added.
+  Covered by `node --test` (test/platform.test.js).
+
+- Fix storage fallback on WeChat/Douyin (`getStorageSync` returns `""`
+  for a missing key) and resume a suspended WebAudio context on unlock.
 - Added CONTRIBUTING guide, issue templates, and this changelog.
 - README: status badges and live-demo instructions.
 

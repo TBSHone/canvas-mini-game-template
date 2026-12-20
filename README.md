@@ -1,5 +1,8 @@
 # Canvas Mini Game Template
-![MIT](https://img.shields.io/badge/license-MIT-blue) ![HTML5 Canvas](https://img.shields.io/badge/HTML5-canvas-orange)
+
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+![No dependencies](https://img.shields.io/badge/dependencies-none-blue)
+![Canvas](https://img.shields.io/badge/UI-single--canvas-orange)
 
 [English](#english) · [中文](#中文)
 
@@ -9,6 +12,8 @@ touch hit-testing. One codebase runs in a plain browser / TapTap H5
 today, with adapter stubs ready for WeChat and Douyin mini games.
 
 Repository: https://github.com/TBSHone/canvas-mini-game-template
+
+**Try it:** clone, run `python3 -m http.server 8000`, open http://localhost:8000 — menu, joystick demo, pause and game-over scenes included.
 
 ![Menu](docs/menu.png)
 ![Gameplay](docs/gameplay.png)
@@ -62,6 +67,7 @@ src/
   input.js        joystick + keyboard + tap queue
   platform.js     storage / audio / asset adapter (web, wx, tt)
   demo.js         the playable demo scene (replace with your game)
+test/             node --test (no dependencies)
 ```
 
 ### Platform notes
@@ -128,6 +134,7 @@ src/
   input.js        摇杆 + 键盘 + 点击队列
   platform.js     存储/音频/资源适配层（web、wx、tt）
   demo.js         可玩演示场景（换成你自己的游戏）
+test/             node --test（零依赖）
 ```
 
 ### 平台说明
