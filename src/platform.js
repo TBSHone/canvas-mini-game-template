@@ -16,13 +16,27 @@ export function detectPlatform() {
 export const platform = detectPlatform();
 
 // --- Storage ---------------------------------------------------------------
+// If the host store throws on write (quota, private mode, disabled
+// storage), the value is kept in memory for the rest of the session.
+// Keys that fell back are tracked so get() reads the in-memory copy
+// instead of the host store (which would return null / a stale value
+// and silently lose the write). A later successful write clears the
+// fallback, so the host store becomes authoritative again.
 const memoryStore = new Map();
+const memoryOnlyKeys = new Set();
 
 export const storage = {
   get(key, fallback = null) {
+    if (memoryOnlyKeys.has(key)) {
+      return memoryStore.has(key) ? memoryStore.get(key) : fallback;
+    }
     try {
-      if (platform === "wechat") { const value = wx.getStorageSync(key); return value === "" || value == null ? fallback : value; }
-      if (platform === "douyin") { const value = tt.getStorageSync(key); return value === "" || value == null ? fallback : value; }
+      // wx/tt getStorageSync returns "" for a missing key, not null.
+      if (platform === "wechat" || platform === "douyin") {
+        const host = platform === "wechat" ? wx : tt;
+        const value = host.getStorageSync(key);
+        return value === "" || value == null ? fallback : value;
+      }
       const raw = localStorage.getItem(key);
       return raw === null ? fallback : JSON.parse(raw);
     } catch {
@@ -31,11 +45,25 @@ export const storage = {
   },
   set(key, value) {
     try {
-      if (platform === "wechat") return wx.setStorageSync(key, value);
-      if (platform === "douyin") return tt.setStorageSync(key, value);
-      localStorage.setItem(key, JSON.stringify(value));
+      if (platform === "wechat") wx.setStorageSync(key, value);
+      else if (platform === "douyin") tt.setStorageSync(key, value);
+      else localStorage.setItem(key, JSON.stringify(value));
+      memoryStore.delete(key);
+      memoryOnlyKeys.delete(key);
     } catch {
       memoryStore.set(key, value);
+      memoryOnlyKeys.add(key);
+    }
+  },
+  remove(key) {
+    memoryStore.delete(key);
+    memoryOnlyKeys.delete(key);
+    try {
+      if (platform === "wechat") wx.removeStorageSync(key);
+      else if (platform === "douyin") tt.removeStorageSync(key);
+      else localStorage.removeItem(key);
+    } catch {
+      // Already cleared from memory; nothing else we can do.
     }
   },
 };
@@ -48,8 +76,12 @@ let audioCtx = null;
 export const audio = {
   unlock() {
     if (platform !== "web") return;
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!audioCtx && AC) audioCtx = new AC(); if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    // Browsers may create the context suspended until a user gesture.
+    if (audioCtx?.state === "suspended") audioCtx.resume();
   },
   beep(freq = 440, ms = 80, type = "sine", gain = 0.05) {
     if (!audioCtx) return;
