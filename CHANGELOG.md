@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Fix stuck movement when the window loses focus mid-press: held keys
+  and the joystick are now cleared on `blur` (keyup/pointerup never
+  arrive in that case). Covered by test/input.test.js.
 - Fix storage memory fallback: a write that throws (quota / private
   mode) is now readable back instead of being silently lost, a later
   successful write takes over again, and `storage.remove()` was added.
