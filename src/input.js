@@ -62,6 +62,16 @@ export class Input {
       }
     });
     window.addEventListener("keyup", (e) => this.keys.delete(e.key.toLowerCase()));
+    // If the window loses focus mid-press, keyup/pointerup never
+    // arrive and movement would stick on. Drop all held input.
+    window.addEventListener("blur", () => this.reset());
+  }
+
+  reset() {
+    this.keys.clear();
+    this.pointers.clear();
+    this.taps = [];
+    this.stick = { active: false, id: null, baseX: 0, baseY: 0, dx: 0, dy: 0 };
   }
 
   // Movement vector in [-1, 1]^2 from joystick or WASD/arrows.
