@@ -96,6 +96,7 @@ export function button(x, y, w, h, label, onTap, opts = {}) {
 export function drawButton(ctx, b) {
   const r = b.radius ?? 14;
   ctx.save();
+  if (b.disabled) ctx.globalAlpha = 0.45;
   ctx.fillStyle = b.bg ?? "rgba(38,48,74,0.92)";
   ctx.strokeStyle = b.border ?? "rgba(140,170,255,0.55)";
   ctx.lineWidth = 2;
@@ -141,13 +142,17 @@ export function roundRect(ctx, x, y, w, h, r) {
 }
 
 // Returns true if a tap hit any widget (topmost last-drawn wins).
+// A disabled widget still blocks the tap, so it cannot fall through
+// to a button underneath, but it does not fire or beep.
 export function hitTest(widgets, taps) {
   for (const tap of taps) {
     for (let i = widgets.length - 1; i >= 0; i--) {
       const b = widgets[i];
       if (tap.x >= b.x && tap.x <= b.x + b.w && tap.y >= b.y && tap.y <= b.y + b.h) {
-        audio.beep(660, 60, "sine", 0.04);
-        b.onTap?.();
+        if (!b.disabled) {
+          audio.beep(660, 60, "sine", 0.04);
+          b.onTap?.();
+        }
         return true;
       }
     }
