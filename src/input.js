@@ -75,9 +75,21 @@ export class Input {
   }
 
   // Movement vector in [-1, 1]^2 from joystick or WASD/arrows.
+  // The stick gets a small deadzone (rescaled, so full deflection is
+  // still 1) so a resting thumb does not make the hero drift.
   axis() {
     let x = this.stick.dx;
     let y = this.stick.dy;
+    const stickLen = Math.hypot(x, y);
+    const deadzone = 0.12;
+    if (stickLen <= deadzone) {
+      x = 0;
+      y = 0;
+    } else {
+      const scaled = (stickLen - deadzone) / (1 - deadzone) / stickLen;
+      x *= scaled;
+      y *= scaled;
+    }
     const k = this.keys;
     if (k.has("a") || k.has("arrowleft")) x -= 1;
     if (k.has("d") || k.has("arrowright")) x += 1;
