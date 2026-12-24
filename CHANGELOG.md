@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Buttons now honour `disabled`: drawn dimmed, and a tap on one is
+  blocked instead of firing it or falling through to a button
+  underneath. Covered by test/engine.test.js.
 - Fix stuck movement when the window loses focus mid-press: held keys
   and the joystick are now cleared on `blur` (keyup/pointerup never
   arrive in that case). Covered by test/input.test.js.
