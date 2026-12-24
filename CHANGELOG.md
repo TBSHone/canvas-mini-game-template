@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Joystick deadzone: small thumb drift no longer moves the hero, and
+  the remaining travel is rescaled so full deflection is still 1.
+  Covered by test/input.test.js.
 - Buttons now honour `disabled`: drawn dimmed, and a tap on one is
   blocked instead of firing it or falling through to a button
   underneath. Covered by test/engine.test.js.
